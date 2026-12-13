@@ -263,6 +263,7 @@ static void chest_pose(ChestPatch* p,const Vec3* vertices,const Matrix4x4* matri
 }
 /* Preview-only evidence reserve, independent of the shared session quotas. */
 static void outfit_record(const char* detail){
+    if(!InterlockedCompareExchange(&telemetry_ready,0,0))return;
     static unsigned attempts;
     if(attempts>=64)return;
     attempts++;

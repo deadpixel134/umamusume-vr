@@ -16,18 +16,17 @@ internal static class AutoUpdateRunner
         int waitPid = int.Parse(Required(args, "--wait-pid"));
         InstallerText.Initialize();
 
-        string logPath = UpdateLogPath();
         InstallationResult result;
         try
         {
             WaitForProcess(waitPid);
-            AppendLog(logPath, "Automatic update started.");
+            LogPolicy.AppendUpdate( "Automatic update started.");
             result = new InstallationEngine().Install(gameRoot, packageRoot, automaticUpdate: true);
-            AppendLog(logPath, $"Automatic update installed v{result.Version}.");
+            LogPolicy.AppendUpdate( $"Automatic update installed v{result.Version}.");
         }
         catch (Exception exception)
         {
-            AppendLog(logPath, $"Automatic update failed: {exception.GetType().Name}: {exception.Message}");
+            LogPolicy.AppendUpdate( $"Automatic update failed: {exception.GetType().Name}: {exception.Message}");
             string errorFile = Path.Combine(cleanupRoot, "update-error.txt");
             try
             {
@@ -36,7 +35,7 @@ internal static class AutoUpdateRunner
             }
             catch (Exception relaunchException)
             {
-                AppendLog(logPath, $"Configurator relaunch failed: {relaunchException.Message}");
+                LogPolicy.AppendUpdate( $"Configurator relaunch failed: {relaunchException.Message}");
             }
             return 1;
         }
@@ -47,7 +46,7 @@ internal static class AutoUpdateRunner
         }
         catch (Exception exception)
         {
-            AppendLog(logPath, $"Installation completed, but the settings application could not reopen: {exception.Message}");
+            LogPolicy.AppendUpdate( $"Installation completed, but the settings application could not reopen: {exception.Message}");
             return 2;
         }
     }
@@ -110,16 +109,4 @@ internal static class AutoUpdateRunner
         }
         throw new ArgumentException($"Missing automatic update argument: {name}");
     }
-
-    private static string UpdateLogPath()
-    {
-        string directory = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "UmaVR");
-        Directory.CreateDirectory(directory);
-        return Path.Combine(directory, "update.log");
-    }
-
-    private static void AppendLog(string path, string message) =>
-        File.AppendAllText(path, $"[{DateTimeOffset.Now:O}] {message}{Environment.NewLine}");
 }

@@ -17,7 +17,7 @@ internal sealed partial class MainForm
     private string? _candidateRoot;
     private string? _savedValues;
 
-    private string SnapshotValues() => JsonSerializer.Serialize(Read());
+    private string SnapshotValues() => JsonSerializer.Serialize(new { Settings = Read(), Logging = _saveLogs.Checked });
 
     private void ResetUpdate()
     {

@@ -33,7 +33,7 @@ $sourceIdentity += (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $root
 $sourceIdentity += (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $root 'src/story_native_flow.h')).Hash
 $sourceIdentity += (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $root 'src/story_body_draw.h')).Hash
 $sourceIdentity += (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $root 'src/home_panel_visibility.h')).Hash
-foreach ($extra in 'camera_follow.h','live_render_scale.h','vr_scale_menu.h','home_hand_contact.h','home_touch_reaction.h','home_chest_surface.h') {
+foreach ($extra in 'log_policy.h','camera_follow.h','live_render_scale.h','vr_scale_menu.h','home_hand_contact.h','home_touch_reaction.h','home_chest_surface.h') {
     $sourceIdentity += (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $root "src/$extra")).Hash
 }
 $sourceHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($sourceIdentity)))

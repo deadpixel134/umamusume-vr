@@ -7,9 +7,9 @@ Support: [buymeacoffee.com/vrshits](https://buymeacoffee.com/vrshits)
 
 UmaVR is an unofficial Meta Quest/OpenXR VR mod for the DMM release of Umamusume: Pretty Derby. The game UI can be operated with VR controllers.
 
-The Virtual Desktop VDXR route has been tested on hardware. The current official version is **v0.1.13**.
+The Virtual Desktop VDXR route has been tested on hardware. The current official version is **v0.1.14**.
 
-[Download v0.1.13](https://github.com/deadpixel134/umamusume-vr/releases/tag/v0.1.13) · [Install, update or remove](docs/en/INSTALLATION.md) · [Controller guide](docs/en/CONTROLS.md)
+[Download v0.1.14](https://github.com/deadpixel134/umamusume-vr/releases/tag/v0.1.14) · [Install, update or remove](docs/en/INSTALLATION.md) · [Controller guide](docs/en/CONTROLS.md)
 
 ## Requirements
 
@@ -26,7 +26,7 @@ Stereo rendering has also been observed during Career races and in the full-body
 
 ## 1. Install
 
-Close the game. Download `UmaVR-v0.1.13.zip` and its `.sha256` from the release assets. Extract the ZIP outside the game folder and run `UmaVR.Installer.exe`. Select the folder containing `umamusume.exe` and install. If Localify is missing, follow the installer’s Localify guide and refresh.
+Close the game. Download `UmaVR-v0.1.14.zip` and its `.sha256` from the release assets. Extract the ZIP outside the game folder and run `UmaVR.Installer.exe`. Select the folder containing `umamusume.exe` and install. If Localify is missing, follow the installer’s Localify guide and refresh.
 
 ## 2. Launch in VR
 
@@ -42,11 +42,15 @@ Aim at the game panel with the right controller. Trigger or A selects and drags,
 
 ## 4. Change settings
 
+In the desktop settings, use **Logs → Save logs** to turn logging on or off. Choose **Open log folder** to view the files in Explorer. Save your changes and restart the game.
+
+Logging defaults to OFF. On first use, only installations without a cleanup record clear old log files from this mod and disable logging. Your choice persists across updates. Settings and screenshots are kept.
+
 Close the game and open `vrmod/tools/UmaVR.Configurator.exe`. Set world scale to adjust the perceived size of the stage, and eye render scale to adjust image resolution. Save your changes before launching again.
 
 ## 5. Update
 
-Close the game and open `vrmod/tools/UmaVR.Configurator.exe`. The v0.1.13 configurator checks for a newer public release at startup. Select **Check for updates** to check again. Select the update to verify the ZIP and launch the installer.
+Close the game and open `vrmod/tools/UmaVR.Configurator.exe`. The v0.1.14 configurator checks for a newer public release at startup. Select **Check for updates** to check again. Select the update to verify the ZIP and launch the installer.
 
 To update manually, extract the new ZIP from [Releases](https://github.com/deadpixel134/umamusume-vr/releases) outside the game directory. Run its `UmaVR.Installer.exe` and select your existing game folder.
 
