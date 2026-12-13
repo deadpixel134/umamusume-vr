@@ -61,6 +61,7 @@ static ULONGLONG attach_tick;
 /* ---------------- telemetry ---------------- */
 
 #include "telemetry.h"
+#include "log_policy.h"
 #include "telemetry_frame.h"
 /* Published with the texture pair while both game-side keyed mutexes are held. */
 static StereoCacheTelemetry game_pair_telemetry;
@@ -6237,7 +6238,7 @@ static BOOL read_contact_consent(void) {
 
 static DWORD WINAPI shader_init_worker(LPVOID unused) {
     (void)unused;
-    telemetry_init();
+    if(uma_log_start())telemetry_init();
     write_record(PROBE_ID, "startup", "\"status\":\"loaded\",\"mode\":\"panel_fail_open_plus_live_stereo\"");
     AddVectoredExceptionHandler(1, panel_veh);
     if (!compile_all_shaders()) {

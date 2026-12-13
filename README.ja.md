@@ -7,9 +7,9 @@
 
 UmaVRは、DMM版『ウマ娘 プリティーダービー』向けの非公式Meta Quest/OpenXR VR Modです。VRコントローラーでゲームUIを操作できます。
 
-Virtual DesktopのVDXR経路で実機検証済みです。現在の公式バージョンは**v0.1.13**です。
+Virtual DesktopのVDXR経路で実機検証済みです。現在の公式バージョンは**v0.1.14**です。
 
-[v0.1.13をダウンロード](https://github.com/deadpixel134/umamusume-vr/releases/tag/v0.1.13) · [インストール・更新・削除](docs/ja/INSTALLATION.md) · [操作ガイド](docs/ja/CONTROLS.md)
+[v0.1.14をダウンロード](https://github.com/deadpixel134/umamusume-vr/releases/tag/v0.1.14) · [インストール・更新・削除](docs/ja/INSTALLATION.md) · [操作ガイド](docs/ja/CONTROLS.md)
 
 ## 必要環境
 
@@ -26,7 +26,7 @@ Windows 11 x64、DMM版ウマ娘、Meta Questコントローラー、PC OpenXR�
 
 ## 1. インストール
 
-ゲームを終了し、リリースのAssetsから `UmaVR-v0.1.13.zip` と `.sha256` を取得します。ゲームフォルダーの外に展開し、`UmaVR.Installer.exe` を実行します。`umamusume.exe` のあるフォルダーを選んでインストールします。Localifyが見つからない場合はインストーラーの案内に従って導入し、再読み込みします。
+ゲームを終了し、リリースのAssetsから `UmaVR-v0.1.14.zip` と `.sha256` を取得します。ゲームフォルダーの外に展開し、`UmaVR.Installer.exe` を実行します。`umamusume.exe` のあるフォルダーを選んでインストールします。Localifyが見つからない場合はインストーラーの案内に従って導入し、再読み込みします。
 
 ## 2. VRで起動
 
@@ -42,11 +42,15 @@ VRの手と対応キャラクターの当たり判定により、触れるとキ
 
 ## 4. 設定の変更
 
+PC設定の **ログ → ログを保存する** で記録を切り替えます。**ログフォルダーを開く** で保存場所を表示できます。変更を保存してからゲームを再起動してください。
+
+初期値はOFFです。整理履歴がない場合だけ、初回起動時にこのMODの既存ログを削除して記録をオフにします。その後は更新しても選択が維持されます。設定や画像は削除しません。
+
 ゲームを終了し、`vrmod/tools/UmaVR.Configurator.exe` を開きます。ステージの見かけの大きさはワールドスケール、映像の解像度は両眼の描画倍率で調整します。設定を保存してからゲームを再起動します。
 
 ## 5. アップデート
 
-ゲームを終了して `vrmod/tools/UmaVR.Configurator.exe` を開きます。公開版v0.1.13は起動時に新しい公開版を確認します。再確認するには **更新を確認** を選びます。更新を選んで適用すると、ZIPを検証してインストーラーを起動します。
+ゲームを終了して `vrmod/tools/UmaVR.Configurator.exe` を開きます。公開版v0.1.14は起動時に新しい公開版を確認します。再確認するには **更新を確認** を選びます。更新を選んで適用すると、ZIPを検証してインストーラーを起動します。
 
 手動で更新するには、[Releases](https://github.com/deadpixel134/umamusume-vr/releases) の新しいZIPをゲームフォルダーの外に展開します。同梱の `UmaVR.Installer.exe` を実行し、既存のゲームフォルダーを選んでインストールします。
 

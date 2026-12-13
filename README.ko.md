@@ -8,9 +8,9 @@
 
 우마무스메 프리티 더비 DMM판을 위한 비공식 Meta Quest/OpenXR VR 모드입니다. VR 컨트롤러로 게임 UI를 조작할 수 있습니다.
 
-Virtual Desktop의 VDXR 경로로 실기 검증했습니다. 현재 공식 버전은 **v0.1.13**입니다.
+Virtual Desktop의 VDXR 경로로 실기 검증했습니다. 현재 공식 버전은 **v0.1.14**입니다.
 
-[v0.1.13 다운로드](https://github.com/deadpixel134/umamusume-vr/releases/tag/v0.1.13) · [설치·업데이트·제거](docs/ko/INSTALLATION.md) · [컨트롤러 조작](docs/ko/CONTROLS.md)
+[v0.1.14 다운로드](https://github.com/deadpixel134/umamusume-vr/releases/tag/v0.1.14) · [설치·업데이트·제거](docs/ko/INSTALLATION.md) · [컨트롤러 조작](docs/ko/CONTROLS.md)
 
 ## 준비물
 
@@ -27,7 +27,7 @@ Windows 11 x64, DMM판 우마무스메, Meta Quest 컨트롤러와 PC OpenXR 환
 
 ## 1. 설치하기
 
-게임을 종료합니다. 릴리스의 Assets에서 `UmaVR-v0.1.13.zip`과 `.sha256`을 받고 게임 폴더 밖에 압축을 풉니다. `UmaVR.Installer.exe`를 열고 `umamusume.exe`가 있는 폴더를 선택해 설치합니다. Localify가 감지되지 않으면 설치기에 표시된 안내에 따라 설치한 뒤 새로고침합니다.
+게임을 종료합니다. 릴리스의 Assets에서 `UmaVR-v0.1.14.zip`과 `.sha256`을 받고 게임 폴더 밖에 압축을 풉니다. `UmaVR.Installer.exe`를 열고 `umamusume.exe`가 있는 폴더를 선택해 설치합니다. Localify가 감지되지 않으면 설치기에 표시된 안내에 따라 설치한 뒤 새로고침합니다.
 
 ## 2. VR로 실행하기
 
@@ -43,11 +43,15 @@ VR 손과 캐릭터 사이의 충돌을 판정해 접촉 시 캐릭터가 움직
 
 ## 4. 설정 바꾸기
 
+PC 설정의 **로그 → 로그 저장 사용**에서 기록을 켜거나 끌 수 있습니다. **로그 폴더 열기**를 누르면 탐색기에서 저장 위치가 열립니다. 변경 후 저장하고 게임을 다시 실행하세요.
+
+기본값은 OFF입니다. 정리 이력이 없는 경우에만 첫 실행 때 이 모드의 기존 로그 파일을 지우고 기록을 끕니다. 이후에는 업데이트해도 선택을 유지합니다. 설정과 캡처는 삭제하지 않습니다.
+
 게임을 종료하고 `vrmod/tools/UmaVR.Configurator.exe`를 엽니다. 무대가 너무 크거나 작게 보이면 월드 스케일을, 영상 해상도를 바꾸려면 눈별 렌더 배율을 조절합니다. 저장한 뒤 게임을 다시 실행합니다.
 
 ## 5. 업데이트하기
 
-게임을 완전히 종료하고 `vrmod/tools/UmaVR.Configurator.exe`를 엽니다. 공개판 v0.1.13은 시작할 때 새 공개판을 확인하며, **업데이트 확인**으로 다시 조회할 수 있습니다. 새 버전을 선택해 적용하면 ZIP을 검증한 뒤 설치기를 실행합니다.
+게임을 완전히 종료하고 `vrmod/tools/UmaVR.Configurator.exe`를 엽니다. 공개판 v0.1.14은 시작할 때 새 공개판을 확인하며, **업데이트 확인**으로 다시 조회할 수 있습니다. 새 버전을 선택해 적용하면 ZIP을 검증한 뒤 설치기를 실행합니다.
 
 수동으로 진행하려면 [Releases](https://github.com/deadpixel134/umamusume-vr/releases)의 새 버전 ZIP을 게임 폴더 밖에 풀고, 해당 `UmaVR.Installer.exe`에서 기존 게임 폴더를 선택해 설치하세요.
 

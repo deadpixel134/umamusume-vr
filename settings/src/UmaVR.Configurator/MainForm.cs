@@ -120,7 +120,8 @@ internal sealed partial class MainForm : Form
         _panelHands.SelectedIndexChanged += (_, _) => UpdateStickChoices();
         BuildPanelTab();
         BuildContactTab();
-        tabs.TabPages.AddRange([_renderTab, _homeTab, _spatialTab, _panelTab, _controllerTab, _contactTab]);
+        BuildLogsTab();
+        tabs.TabPages.AddRange([_renderTab, _homeTab, _spatialTab, _panelTab, _controllerTab, _contactTab, _logsTab]);
         tabs.Selecting += (_, args) =>
         {
             if (args.TabPage == _contactTab && !ConfirmContactConsent()) args.Cancel = true;
@@ -160,6 +161,7 @@ internal sealed partial class MainForm : Form
         actions.Controls.Add(TaggedButton("Defaults", () =>
         {
             Apply(VrSettings.CreateDefaults());
+            _saveLogs.Checked = false;
             _status.Text = UiText.Get("StatusDefaults");
         }));
         actions.Controls.Add(TaggedButton("Export", Export));
@@ -478,6 +480,7 @@ internal sealed partial class MainForm : Form
     {
         VrSettingsValidation loaded = SettingsStore.LoadFromGameRoot(_gameRoot.Text);
         Apply(loaded.Settings);
+        _saveLogs.Checked = UpdateService.IsGameRunning() ? UmaVR.Management.LogPolicy.Enabled() : UmaVR.Management.LogPolicy.Initialize();
         _savedValues = SnapshotValues();
         if (loaded.UsedFallback)
         {
@@ -489,6 +492,7 @@ internal sealed partial class MainForm : Form
     private void SaveSettings()
     {
         SettingsStore.SaveToGameRoot(_gameRoot.Text, Read());
+        UmaVR.Management.LogPolicy.Save(_saveLogs.Checked);
         _savedValues = SnapshotValues();
     }
 
