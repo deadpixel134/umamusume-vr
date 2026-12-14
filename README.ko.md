@@ -8,9 +8,9 @@
 
 우마무스메 프리티 더비 DMM판을 위한 비공식 Meta Quest/OpenXR VR 모드입니다. VR 컨트롤러로 게임 UI를 조작할 수 있습니다.
 
-Virtual Desktop의 VDXR 경로로 실기 검증했습니다. 현재 공식 버전은 **v0.1.15**입니다.
+Virtual Desktop의 VDXR 경로로 실기 검증했습니다. 현재 공식 버전은 **v0.1.16**입니다.
 
-[v0.1.15 다운로드](https://github.com/deadpixel134/umamusume-vr/releases/tag/v0.1.15) · [설치·업데이트·제거](docs/ko/INSTALLATION.md) · [컨트롤러 조작](docs/ko/CONTROLS.md)
+[v0.1.16 다운로드](https://github.com/deadpixel134/umamusume-vr/releases/tag/v0.1.16) · [설치·업데이트·제거](docs/ko/INSTALLATION.md) · [컨트롤러 조작](docs/ko/CONTROLS.md)
 
 인스톨러와 설정 앱은 처음 실행할 때 Windows 표시 언어를 사용합니다. 지원하지 않는 언어는 영어로 표시합니다. 직접 고른 언어는 이 모드에만 저장되며 업데이트 후에도 유지됩니다. VR 설정 패널을 다시 열면 마지막으로 선택한 언어가 표시됩니다.
 
@@ -29,7 +29,7 @@ Windows 11 x64, DMM판 우마무스메, Meta Quest 컨트롤러와 PC OpenXR 환
 
 ## 1. 설치하기
 
-게임을 종료합니다. 릴리스의 Assets에서 `UmaVR-v0.1.15.zip`과 `.sha256`을 받고 게임 폴더 밖에 압축을 풉니다. `UmaVR.Installer.exe`를 열고 `umamusume.exe`가 있는 폴더를 선택해 설치합니다. Localify가 감지되지 않으면 설치기에 표시된 안내에 따라 설치한 뒤 새로고침합니다.
+게임을 종료합니다. 릴리스의 Assets에서 `UmaVR-v0.1.16.zip`과 `.sha256`을 받고 게임 폴더 밖에 압축을 풉니다. `UmaVR.Installer.exe`를 열고 `umamusume.exe`가 있는 폴더를 선택해 설치합니다. Localify가 감지되지 않으면 설치기에 표시된 안내에 따라 설치한 뒤 새로고침합니다.
 
 ## 2. VR로 실행하기
 
@@ -39,9 +39,15 @@ Windows 11 x64, DMM판 우마무스메, Meta Quest 컨트롤러와 PC OpenXR 환
 
 VR 손과 캐릭터 사이의 충돌을 판정해 접촉 시 캐릭터가 움직이고 컨트롤러가 진동합니다. 사용하려면 설정 프로그램에서 캐릭터 접촉 안내를 끝까지 읽고 한 번 동의한 뒤 게임을 시작하세요.
 
-오른손으로 게임 패널을 가리킵니다. Trigger 또는 A로 선택·드래그하고 B로 돌아갑니다. 라이브에서는 왼손 Grip으로 보조 패널을 엽니다. 왼쪽 스틱으로 이동하고 오른쪽 스틱으로 30°씩 회전합니다.
+기본 설정에서는 왼쪽 스틱으로 이동하고 오른쪽 스틱으로 30°씩 회전합니다. 오른손 Grip을 누른 채 손을 움직이면 위치를 미세 조정할 수 있습니다. 왼쪽 스틱을 짧게 눌렀다 놓으면 게임 카메라 위치로 돌아가고, 0.8초 누르면 현재 머리 위치를 중심으로 다시 맞춥니다. 오른쪽 스틱을 클릭하면 라이브 카메라 추종을 켜거나 끕니다.
 
-[![UmaVR 개발 빌드 · 컨트롤러 조작](docs/images/vr-controls-dev-ko.png)](docs/ko/CONTROLS.md)
+### 헤드셋에서 설정 바꾸기
+
+1. 홈이나 라이브에서 **왼손 Grip을 0.8초 누르면 VR 설정**이 열립니다. 짧게 눌렀다 놓으면 보조 패널만 켜거나 끕니다. 패널 손을 바꿨다면 그 손의 Grip을 사용하세요.
+2. 반대 손으로 가리키고 Trigger 또는 A로 선택합니다. 게임 화면에서는 누른 채 움직여 드래그할 수 있습니다. B로 돌아갑니다. 왼손 포인터의 선택과 뒤로 가기는 X와 Y입니다.
+3. **시각 효과**에서 홈과 라이브의 효과를 각각 원본 또는 OFF로 바꿉니다. 스위치는 즉시 반영됩니다. 라이브 눈별 렌더 배율은 **− / +**로 5%씩 조절한 뒤 **적용**을 누르세요. 적용하지 않고 닫으면 배율 변경은 취소됩니다.
+
+[![UmaVR 기본 설정 · 컨트롤러 조작](docs/images/vr-controls-dev-ko.png)](docs/ko/CONTROLS.md)
 
 ## 4. 설정 바꾸기
 
@@ -53,7 +59,7 @@ PC 설정의 **로그 → 로그 저장 사용**에서 기록을 켜거나 끌 �
 
 ## 5. 업데이트하기
 
-게임을 완전히 종료하고 `vrmod/tools/UmaVR.Configurator.exe`를 엽니다. 공개판 v0.1.15은 시작할 때 새 공개판을 확인하며, **업데이트 확인**으로 다시 조회할 수 있습니다. 새 버전을 선택해 적용하면 ZIP을 검증한 뒤 설치기를 실행합니다.
+게임을 완전히 종료하고 `vrmod/tools/UmaVR.Configurator.exe`를 엽니다. 공개판 v0.1.16은 시작할 때 새 공개판을 확인하며, **업데이트 확인**으로 다시 조회할 수 있습니다. 새 버전을 선택해 적용하면 ZIP을 검증한 뒤 설치기를 실행합니다.
 
 수동으로 진행하려면 [Releases](https://github.com/deadpixel134/umamusume-vr/releases)의 새 버전 ZIP을 게임 폴더 밖에 풀고, 해당 `UmaVR.Installer.exe`에서 기존 게임 폴더를 선택해 설치하세요.
 

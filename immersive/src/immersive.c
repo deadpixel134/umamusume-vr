@@ -4357,7 +4357,7 @@ static BOOL update_aux_panel_state(XrTime display_time, BOOL immersive_active,
         release_synthetic_input();
         return FALSE;
     }
-    BOOL grip_down = grip_active && grip_value >= 0.55f;
+    BOOL grip_down = grip_active && (g_panel_grip_was_down ? grip_value >= 0.35f : grip_value >= 0.55f);
     if (!immersive_active) {
         if (g_aux_panel_visible) release_synthetic_input();
         g_aux_panel_visible = FALSE;

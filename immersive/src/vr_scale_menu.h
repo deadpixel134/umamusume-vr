@@ -1,5 +1,6 @@
 #include <ctype.h>
 #include <float.h>
+#include "panel_grip.h"
 /* XR-thread modal. The Settings GUI already refuses writes while the game runs. */
 static struct ScaleMenu {
     BOOL open, primary, back, held, swallow;
@@ -324,17 +325,22 @@ static void scale_menu_input(XrTime time,BOOL immersive,BOOL synced) {
         scale_menu.home=!!xr_cache_telemetry.owned;scale_menu.page=0;scale_menu.hover=-1;
         scale_cancel();scale_menu.held=TRUE;scale_menu.generation=xr_cache_telemetry.generation;
     }
-    if(value<.35f){scale_menu.press=0;scale_menu.held=FALSE;}
-    if(value>=.55f && !scale_menu.held && !scale_menu.open) {
-        if(!scale_menu.press){scale_menu.press=time;scale_menu.prior_aux=g_aux_panel_visible;}
-        if(time-scale_menu.press>=750000000){
-            if(!scale_menu.saved)scale_menu.saved=scale_native;
-            scale_menu.selected=scale_menu.saved;scale_menu.failed=FALSE;
-            scale_menu.label_key=-1; // Re-read the GUI preference even when the rows did not change.
-            scale_menu.open=scale_menu_label();scale_menu.held=TRUE;
-            if(scale_menu.open){release_synthetic_input();scale_menu.primary=scale_menu.back=TRUE;}
-        }
+    if (!scale_menu.open && !scale_menu.held && !scale_menu.press && value >= .55f) {
+        scale_menu.press = time;
+        scale_menu.prior_aux = g_aux_panel_visible;
     }
+    // Classify before clearing the press on release. A sparse XR frame may
+    // contain the first sample at the deadline and the release together.
+    if (!scale_menu.open && !scale_menu.held && panel_settings_due(scale_menu.press, time)) {
+        panel_short_armed = FALSE;
+        scale_menu.held = TRUE;
+        if(!scale_menu.saved)scale_menu.saved=scale_native;
+        scale_menu.selected=scale_menu.saved;scale_menu.failed=FALSE;
+        scale_menu.label_key=-1; // Read the latest language preference on entry.
+        scale_menu.open=scale_menu_label();
+        if(scale_menu.open){release_synthetic_input();scale_menu.primary=scale_menu.back=TRUE;}
+    }
+    if(value<.35f){scale_menu.press=0;scale_menu.held=FALSE;}
     if(!scale_menu.open) return;
     if(scale_menu.pending && GetTickCount64()>scale_menu.deadline){
         InterlockedExchange(&scale_requested,scale_menu.saved);

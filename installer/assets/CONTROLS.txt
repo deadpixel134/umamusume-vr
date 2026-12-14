@@ -1,10 +1,10 @@
-UmaVR 0.1.14
+UmaVR 0.1.16
 
 한국어
 PC 설정의 로그 탭에서 로그 저장을 켜거나 끄고 로그 폴더를 열 수 있습니다. 처음 한 번만 기존 모드 로그를 지우고 저장을 끕니다. 변경 후 저장하면 다음 게임 실행부터 적용됩니다.
-패널 손 그립을 0.75초 누르면 그 손 앞에 VR 설정이 열립니다. 반대 손 레이로 행이나 버튼을 가리키고 트리거 또는 A/X로 선택합니다. 이전·다음은 페이지 이동, 설정 목록은 VFX에서 돌아가기, 닫기 또는 B/Y는 뒤로입니다.
+패널 손 그립을 0.8초 누르면 그 손 앞에 VR 설정이 열립니다. 반대 손 레이로 행이나 버튼을 가리키고 트리거 또는 A/X로 선택합니다. 이전·다음은 페이지 이동, 설정 목록은 VFX에서 돌아가기, 닫기 또는 B/Y는 뒤로입니다.
 Home에서는 두 손의 접촉점을 각각 표시합니다. 월드 잡기의 버튼(포인터 그립/트리거)과 추적 손을 따로 설정할 수 있습니다. 패널이 열려 있으면 UI 입력이 우선합니다.
-Home·Live에서 패널 손 그립을 짧게 눌렀다 놓으면 보조 패널, 0.75초 누르면 VR 설정이 열립니다.
+Home·Live에서 패널 손 그립을 짧게 눌렀다 놓으면 보조 패널, 0.8초 누르면 VR 설정이 열립니다.
 시각 효과에서 Home·Live별 항목을 원본 또는 OFF로 전환합니다. 원본은 장면 값을 사용합니다. Live 전체 후처리와 효과 묶음 상태도 확인하세요.
 Live의 눈 렌더 배율은 −/+로 5%씩 바꾼 뒤 적용을 선택합니다. 다른 스위치는 선택 즉시 반영됩니다.
 월드 이동은 포인터 손 그립을 누르고 손을 움직입니다. 손 역할을 바꾸면 그립 역할도 바뀝니다.
@@ -13,7 +13,7 @@ Live의 눈 렌더 배율은 −/+로 5%씩 바꾼 뒤 적용을 선택합니다
 
 English
 Use the Logs tab in the desktop settings to enable logging or open the log folder. First use removes old mod logs once and turns logging off. Save changes before starting the game.
-Hold the panel-hand grip for 0.75 s to open VR settings at that hand. Aim with the opposite hand and select a row or button with the trigger or A/X. Previous and Next change pages. Settings returns from VFX. Close exits and B/Y goes back.
+Hold the panel-hand grip for 0.8 s to open VR settings at that hand. Aim with the opposite hand and select a row or button with the trigger or A/X. Previous and Next change pages. Settings returns from VFX. Close exits and B/Y goes back.
 Home tracks both hands for contact. Choose the pointer grip or trigger to activate world grab, and choose which hand to track independently. An open panel takes input priority.
 Tap the panel grip for the auxiliary screen. Visual effects switches between scene defaults and OFF for Home or Live. Check the Live master and composite group when comparing effects.
 In Live, select −/+ for eye render scale in 5% steps, then Apply. Switches take effect immediately.
@@ -22,7 +22,7 @@ Tap and release the physical left stick to return to the game camera. Hold it fo
 
 日本語
 PC設定の「ログ」タブでログ保存の切り替えとフォルダーの表示ができます。初回のみ既存のMODログを削除し、保存をオフにします。変更を保存すると、次回のゲーム起動時に反映されます。
-パネル側グリップを0.75秒長押しすると、その手の前にVR設定が開きます。反対の手のレイで行やボタンを指し、トリガーまたはA/Xで選択します。前へ・次へでページを移動し、設定一覧でVFXから戻ります。閉じるで終了、B/Yで戻ります。
+パネル側グリップを0.8秒長押しすると、その手の前にVR設定が開きます。反対の手のレイで行やボタンを指し、トリガーまたはA/Xで選択します。前へ・次へでページを移動し、設定一覧でVFXから戻ります。閉じるで終了、B/Yで戻ります。
 ホームでは両手の接触点を表示します。ワールド移動の開始ボタン（ポインター側グリップまたはトリガー）と追跡する手を個別に設定できます。パネル表示中はUI操作が優先されます。
 グリップを短く押すと補助画面を表示します。視覚効果ではホーム・ライブの効果を標準・OFFに切り替えます。ライブの全体設定と複合効果の状態も確認してください。
 ライブの描画倍率は−/+で5%ずつ変更し、適用を選びます。スイッチは即時反映されます。
