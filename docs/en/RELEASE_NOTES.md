@@ -1,5 +1,9 @@
 [한국어](../ko/RELEASE_NOTES.md) | [English](../en/RELEASE_NOTES.md) | [日本語](../ja/RELEASE_NOTES.md)
 
+# UmaVR v0.1.16
+
+Hold Grip on the panel hand for 0.8 seconds in Home or Live to open VR settings. A short press toggles only the auxiliary panel on release. The README and controller guides now cover stick presses, visual effects and render scale.
+
 # Release notes · v0.1.1
 
 The default movement speed is 5.00. Automatic compensation uses `speed × world scale ÷ 2`. Settings migrated from schemas 1–9 retain direct speed. Package and migration checks passed. The headset comparison at world scales 2 and 4 was pending at release.
