@@ -3,12 +3,7 @@ using UmaVR.Management;
 
 namespace UmaVR.Installer;
 
-internal enum InstallerLanguage
-{
-    Korean,
-    English,
-    Japanese
-}
+internal enum InstallerLanguage { Korean, English, Japanese }
 
 internal static class InstallerText
 {
@@ -27,7 +22,7 @@ internal static class InstallerText
     public static void Initialize()
     {
         ValidateResources();
-        CurrentLanguage = LoadLanguage();
+        CurrentLanguage = (InstallerLanguage)VrUiPreferences.Load();
     }
 
     public static string Get(string key) =>
@@ -41,18 +36,7 @@ internal static class InstallerText
     public static void SetLanguage(InstallerLanguage language)
     {
         CurrentLanguage = language;
-        try
-        {
-            string directory = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "UmaVR");
-            Directory.CreateDirectory(directory);
-            File.WriteAllText(Path.Combine(directory, "ui-language.txt"), Code(language));
-        }
-        catch
-        {
-            // The selected language remains active for this process.
-        }
+        VrUiPreferences.TrySave((VrUiLanguage)language);
     }
 
     public static string Localify(LocalifyStatus status) => Get(status switch
@@ -90,44 +74,6 @@ internal static class InstallerText
         };
         return Format(key, path);
     }
-
-    private static InstallerLanguage LoadLanguage()
-    {
-        try
-        {
-            string path = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "UmaVR",
-                "ui-language.txt");
-            if (File.Exists(path))
-            {
-                return File.ReadAllText(path).Trim().ToLowerInvariant() switch
-                {
-                    "ja" => InstallerLanguage.Japanese,
-                    "en" => InstallerLanguage.English,
-                    _ => InstallerLanguage.Korean
-                };
-            }
-        }
-        catch
-        {
-            // Fall back to the Windows UI culture.
-        }
-        return CultureInfo.CurrentUICulture.TwoLetterISOLanguageName switch
-        {
-            "ja" => InstallerLanguage.Japanese,
-            "en" => InstallerLanguage.English,
-            _ => InstallerLanguage.Korean
-        };
-    }
-
-    private static string Code(InstallerLanguage language) => language switch
-    {
-        InstallerLanguage.Korean => "ko",
-        InstallerLanguage.English => "en",
-        InstallerLanguage.Japanese => "ja",
-        _ => "ko"
-    };
 
     private static void ValidateResources()
     {

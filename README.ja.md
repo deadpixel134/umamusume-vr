@@ -7,9 +7,11 @@
 
 UmaVRは、DMM版『ウマ娘 プリティーダービー』向けの非公式Meta Quest/OpenXR VR Modです。VRコントローラーでゲームUIを操作できます。
 
-Virtual DesktopのVDXR経路で実機検証済みです。現在の公式バージョンは**v0.1.14**です。
+Virtual DesktopのVDXR経路で実機検証済みです。現在の公式バージョンは**v0.1.15**です。
 
-[v0.1.14をダウンロード](https://github.com/deadpixel134/umamusume-vr/releases/tag/v0.1.14) · [インストール・更新・削除](docs/ja/INSTALLATION.md) · [操作ガイド](docs/ja/CONTROLS.md)
+[v0.1.15をダウンロード](https://github.com/deadpixel134/umamusume-vr/releases/tag/v0.1.15) · [インストール・更新・削除](docs/ja/INSTALLATION.md) · [操作ガイド](docs/ja/CONTROLS.md)
+
+インストーラーと設定アプリは、初回起動時に Windows の表示言語を使用します。未対応の言語の場合は英語で表示します。選択した言語はこの MOD に保存され、更新後も維持されます。 VR 設定パネルを開き直すと、最後に選択した言語が反映されます。
 
 ## 必要環境
 
@@ -26,7 +28,7 @@ Windows 11 x64、DMM版ウマ娘、Meta Questコントローラー、PC OpenXR�
 
 ## 1. インストール
 
-ゲームを終了し、リリースのAssetsから `UmaVR-v0.1.14.zip` と `.sha256` を取得します。ゲームフォルダーの外に展開し、`UmaVR.Installer.exe` を実行します。`umamusume.exe` のあるフォルダーを選んでインストールします。Localifyが見つからない場合はインストーラーの案内に従って導入し、再読み込みします。
+ゲームを終了し、リリースのAssetsから `UmaVR-v0.1.15.zip` と `.sha256` を取得します。ゲームフォルダーの外に展開し、`UmaVR.Installer.exe` を実行します。`umamusume.exe` のあるフォルダーを選んでインストールします。Localifyが見つからない場合はインストーラーの案内に従って導入し、再読み込みします。
 
 ## 2. VRで起動
 
@@ -50,7 +52,7 @@ PC設定の **ログ → ログを保存する** で記録を切り替えます�
 
 ## 5. アップデート
 
-ゲームを終了して `vrmod/tools/UmaVR.Configurator.exe` を開きます。公開版v0.1.14は起動時に新しい公開版を確認します。再確認するには **更新を確認** を選びます。更新を選んで適用すると、ZIPを検証してインストーラーを起動します。
+ゲームを終了して `vrmod/tools/UmaVR.Configurator.exe` を開きます。公開版v0.1.15は起動時に新しい公開版を確認します。再確認するには **更新を確認** を選びます。更新を選んで適用すると、ZIPを検証してインストーラーを起動します。
 
 手動で更新するには、[Releases](https://github.com/deadpixel134/umamusume-vr/releases) の新しいZIPをゲームフォルダーの外に展開します。同梱の `UmaVR.Installer.exe` を実行し、既存のゲームフォルダーを選んでインストールします。
 

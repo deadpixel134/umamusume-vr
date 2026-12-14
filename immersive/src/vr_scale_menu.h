@@ -220,7 +220,7 @@ static BOOL scale_menu_label(void){
     WCHAR language[16]=L"";
     WCHAR pref[MAX_PATH]; DWORD count=GetEnvironmentVariableW(L"LOCALAPPDATA",pref,MAX_PATH);
     if(count && count<MAX_PATH && !wcscat_s(pref,MAX_PATH,L"\\UmaVR\\ui-language.txt")){
-        HANDLE lang=CreateFileW(pref,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE,NULL,OPEN_EXISTING,0,NULL);
+        HANDLE lang=CreateFileW(pref,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,NULL,OPEN_EXISTING,0,NULL);
         if(lang!=INVALID_HANDLE_VALUE){
             char code[12]={0};DWORD bytes=0;
             if(ReadFile(lang,code,sizeof(code)-1,&bytes,NULL)) MultiByteToWideChar(CP_UTF8,0,code,-1,language,16);
@@ -228,8 +228,8 @@ static BOOL scale_menu_label(void){
         }
     }
     LANGID lang=GetUserDefaultUILanguage();
-    BOOL ko=wcsstr(language,L"ko")!=NULL || (!*language && PRIMARYLANGID(lang)!=LANG_ENGLISH && PRIMARYLANGID(lang)!=LANG_JAPANESE);
-    BOOL ja=wcsstr(language,L"ja")!=NULL || (!*language && PRIMARYLANGID(lang)==LANG_JAPANESE);
+    BOOL ko=*language ? !_wcsicmp(language,L"ko") : PRIMARYLANGID(lang)==LANG_KOREAN;
+    BOOL ja=*language ? !_wcsicmp(language,L"ja") : PRIMARYLANGID(lang)==LANG_JAPANESE;
     const COLORREF ink=RGB(241,246,252),accent=RGB(118,234,209),muted=RGB(165,182,205);
     menu_box(dc,menu_rect(0,0,W,H),RGB(16,26,42));
     menu_box(dc,menu_rect(0,0,W,6),RGB(46,177,154));
@@ -330,6 +330,7 @@ static void scale_menu_input(XrTime time,BOOL immersive,BOOL synced) {
         if(time-scale_menu.press>=750000000){
             if(!scale_menu.saved)scale_menu.saved=scale_native;
             scale_menu.selected=scale_menu.saved;scale_menu.failed=FALSE;
+            scale_menu.label_key=-1; // Re-read the GUI preference even when the rows did not change.
             scale_menu.open=scale_menu_label();scale_menu.held=TRUE;
             if(scale_menu.open){release_synthetic_input();scale_menu.primary=scale_menu.back=TRUE;}
         }
