@@ -7,9 +7,9 @@ Support: [buymeacoffee.com/vrshits](https://buymeacoffee.com/vrshits)
 
 UmaVR is an unofficial Meta Quest/OpenXR VR mod for the DMM release of Umamusume: Pretty Derby. The game UI can be operated with VR controllers.
 
-The Virtual Desktop VDXR route has been tested on hardware. The current official version is **v0.1.16**.
+The Virtual Desktop VDXR route has been tested on hardware. The current official version is **v0.1.17**.
 
-[Download v0.1.16](https://github.com/deadpixel134/umamusume-vr/releases/tag/v0.1.16) · [Install, update or remove](docs/en/INSTALLATION.md) · [Controller guide](docs/en/CONTROLS.md)
+[Download v0.1.17](https://github.com/deadpixel134/umamusume-vr/releases/tag/v0.1.17) · [Install, update or remove](docs/en/INSTALLATION.md) · [Controller guide](docs/en/CONTROLS.md)
 
 The installer and settings app use your Windows display language until you choose another language. Unsupported languages default to English. Your choice is saved for this mod across updates. Reopen the VR settings panel to see the latest selection.
 
@@ -28,25 +28,49 @@ Stereo rendering has also been observed during Career races and in the full-body
 
 ## 1. Install
 
-Close the game. Download `UmaVR-v0.1.16.zip` and its `.sha256` from the release assets. Extract the ZIP outside the game folder and run `UmaVR.Installer.exe`. Select the folder containing `umamusume.exe` and install. If Localify is missing, follow the installer’s Localify guide and refresh.
+Close the game. Download `UmaVR-v0.1.17.zip` and its `.sha256` from the release assets. Extract the ZIP outside the game folder and run `UmaVR.Installer.exe`. Select the folder containing `umamusume.exe` and install. If Localify is missing, follow the installer’s Localify guide and refresh.
 
 ## 2. Launch in VR
 
 Connect the headset to your PC and start your VDXR session. Launch Umamusume through DMM. The title and menus appear on a front panel. Enter a supported Live performance to see the stage in stereo with head tracking.
 
-## 3. Display and controls
+## 3. Controller guide
 
-UmaVR detects collisions between VR hands and supported characters. On contact, the character moves and the controller vibrates. Before starting the game, read the character contact notice in the Configurator to the end and accept it once.
+<!-- controller-guide:start -->
 
-By default, move with the left stick and turn in 30° steps with the right stick. Hold right Grip and move your hand for fine adjustments. Tap the left stick to return to the game camera, or hold it for 0.8 seconds to recenter on your current head position. Click the right stick to toggle camera follow in Live.
+![UmaVR · Default controller layout](docs/images/vr-controls-dev-en.png)
 
-### Change settings in the headset
+### Default controls
+
+If you changed hands or buttons, use your saved bindings.
+
+| Hand | Default input | Action |
+|---|---|---|
+| Left | Tilt stick | Move the viewpoint |
+| Left | Tap stick | Return to the game camera |
+| Left | Hold stick for 0.8 s | Recenter on your head position |
+| Left | Tap and release Grip | Show or hide the panel |
+| Left | Hold Grip for 0.8 s | Open VR settings |
+| Right | Tilt stick | Turn in 30° steps |
+| Right | Press stick | Toggle camera follow in Live |
+| Right | Hold Grip and move hand | Drag the world to fine-tune position |
+| Right | Point at the panel | Aim the pointer |
+| Right | Trigger or A | Select · Hold and move to drag |
+| Right | B | Go back |
+
+### VR settings panel
 
 1. In Home or Live, **hold left Grip for 0.8 seconds** to open VR settings. A short press toggles the auxiliary panel on release. If you changed the panel hand, use Grip on that hand.
 2. Aim with the other hand and select with Trigger or A. Hold and move to drag on the game screen. Press B to go back. With a left-hand pointer, use X to select and Y to go back.
 3. In **Visual effects**, choose Original or OFF separately for Home and Live. Switches take effect immediately. In Live, use **− / +** to change the per-eye render scale in 5% steps, then select **Apply**. Closing without applying discards the scale change.
 
-[![UmaVR Default controls · Controller guide](docs/images/vr-controls-dev-en.png)](docs/en/CONTROLS.md)
+### Special controls
+
+Tap the left stick to return to the game camera. Hold it for 0.8 seconds to recenter on your head position. Click the right stick in Live to toggle position and rotation follow.
+
+<!-- controller-guide:end -->
+
+UmaVR detects collisions between VR hands and supported characters. On contact, the character moves and the controller vibrates. Before starting the game, read the character contact notice in the Configurator to the end and accept it once.
 
 ## 4. Change settings
 
@@ -58,7 +82,7 @@ Close the game and open `vrmod/tools/UmaVR.Configurator.exe`. Set world scale to
 
 ## 5. Update
 
-Close the game and open `vrmod/tools/UmaVR.Configurator.exe`. The v0.1.16 configurator checks for a newer public release at startup. Select **Check for updates** to check again. Select the update to verify the ZIP and launch the installer.
+Close the game and open `vrmod/tools/UmaVR.Configurator.exe`. The v0.1.17 configurator checks for a newer public release at startup. Select **Check for updates** to check again. Select the update to verify the ZIP and launch the installer.
 
 To update manually, extract the new ZIP from [Releases](https://github.com/deadpixel134/umamusume-vr/releases) outside the game directory. Run its `UmaVR.Installer.exe` and select your existing game folder.
 
