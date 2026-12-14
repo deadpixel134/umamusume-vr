@@ -1,5 +1,9 @@
 [한국어](../ko/RELEASE_NOTES.md) | [English](../en/RELEASE_NOTES.md) | [日本語](../ja/RELEASE_NOTES.md)
 
+# UmaVR v0.1.17
+
+The guide now opens with a controller diagram, followed by default controls, the VR settings panel and special controls. Button bindings and saved settings are unchanged. The left stick now has separate labels for a tap and a 0.8-second hold.
+
 # UmaVR v0.1.16
 
 Hold Grip on the panel hand for 0.8 seconds in Home or Live to open VR settings. A short press toggles only the auxiliary panel on release. The README and controller guides now cover stick presses, visual effects and render scale.

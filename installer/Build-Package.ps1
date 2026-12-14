@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [ValidatePattern('^\d+\.\d+\.\d+$')]
-    [string]$Version = '0.1.16'
+    [string]$Version = '0.1.17'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -147,7 +147,14 @@ $manifest | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath `
     (Join-Path $packageRoot 'package-manifest.json') -Encoding utf8NoBOM
 
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'assets\CONTROLS.txt') -Destination $packageRoot
-$expectedRootEntries = @('CONTROLS.txt', 'licenses', 'package-manifest.json', 'payload', 'UmaVR.Installer.exe') | Sort-Object
+# Package the translated manuals beside the installer, outside the game payload.
+$guideRoot = Join-Path $packageRoot 'docs'
+New-Item -ItemType Directory -Path "$guideRoot/controls","$guideRoot/images" -Force | Out-Null
+foreach ($lang in 'en','ko','ja') {
+    Copy-Item -LiteralPath "$vrmodRoot/docs/controls/$lang.md" -Destination "$guideRoot/controls"
+    Copy-Item -LiteralPath "$vrmodRoot/docs/images/vr-controls-dev-$lang.png" -Destination "$guideRoot/images"
+}
+$expectedRootEntries = @('CONTROLS.txt', 'docs', 'licenses', 'package-manifest.json', 'payload', 'UmaVR.Installer.exe') | Sort-Object
 $actualRootEntries = @(Get-ChildItem -LiteralPath $packageRoot | Select-Object -ExpandProperty Name | Sort-Object)
 if (Compare-Object $expectedRootEntries $actualRootEntries) {
     throw "Package root is not the expected layout: $($actualRootEntries -join ', ')"
