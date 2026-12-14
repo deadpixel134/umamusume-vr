@@ -8,9 +8,11 @@
 
 우마무스메 프리티 더비 DMM판을 위한 비공식 Meta Quest/OpenXR VR 모드입니다. VR 컨트롤러로 게임 UI를 조작할 수 있습니다.
 
-Virtual Desktop의 VDXR 경로로 실기 검증했습니다. 현재 공식 버전은 **v0.1.14**입니다.
+Virtual Desktop의 VDXR 경로로 실기 검증했습니다. 현재 공식 버전은 **v0.1.15**입니다.
 
-[v0.1.14 다운로드](https://github.com/deadpixel134/umamusume-vr/releases/tag/v0.1.14) · [설치·업데이트·제거](docs/ko/INSTALLATION.md) · [컨트롤러 조작](docs/ko/CONTROLS.md)
+[v0.1.15 다운로드](https://github.com/deadpixel134/umamusume-vr/releases/tag/v0.1.15) · [설치·업데이트·제거](docs/ko/INSTALLATION.md) · [컨트롤러 조작](docs/ko/CONTROLS.md)
+
+인스톨러와 설정 앱은 처음 실행할 때 Windows 표시 언어를 사용합니다. 지원하지 않는 언어는 영어로 표시합니다. 직접 고른 언어는 이 모드에만 저장되며 업데이트 후에도 유지됩니다. VR 설정 패널을 다시 열면 마지막으로 선택한 언어가 표시됩니다.
 
 ## 준비물
 
@@ -27,7 +29,7 @@ Windows 11 x64, DMM판 우마무스메, Meta Quest 컨트롤러와 PC OpenXR 환
 
 ## 1. 설치하기
 
-게임을 종료합니다. 릴리스의 Assets에서 `UmaVR-v0.1.14.zip`과 `.sha256`을 받고 게임 폴더 밖에 압축을 풉니다. `UmaVR.Installer.exe`를 열고 `umamusume.exe`가 있는 폴더를 선택해 설치합니다. Localify가 감지되지 않으면 설치기에 표시된 안내에 따라 설치한 뒤 새로고침합니다.
+게임을 종료합니다. 릴리스의 Assets에서 `UmaVR-v0.1.15.zip`과 `.sha256`을 받고 게임 폴더 밖에 압축을 풉니다. `UmaVR.Installer.exe`를 열고 `umamusume.exe`가 있는 폴더를 선택해 설치합니다. Localify가 감지되지 않으면 설치기에 표시된 안내에 따라 설치한 뒤 새로고침합니다.
 
 ## 2. VR로 실행하기
 
@@ -51,7 +53,7 @@ PC 설정의 **로그 → 로그 저장 사용**에서 기록을 켜거나 끌 �
 
 ## 5. 업데이트하기
 
-게임을 완전히 종료하고 `vrmod/tools/UmaVR.Configurator.exe`를 엽니다. 공개판 v0.1.14은 시작할 때 새 공개판을 확인하며, **업데이트 확인**으로 다시 조회할 수 있습니다. 새 버전을 선택해 적용하면 ZIP을 검증한 뒤 설치기를 실행합니다.
+게임을 완전히 종료하고 `vrmod/tools/UmaVR.Configurator.exe`를 엽니다. 공개판 v0.1.15은 시작할 때 새 공개판을 확인하며, **업데이트 확인**으로 다시 조회할 수 있습니다. 새 버전을 선택해 적용하면 ZIP을 검증한 뒤 설치기를 실행합니다.
 
 수동으로 진행하려면 [Releases](https://github.com/deadpixel134/umamusume-vr/releases)의 새 버전 ZIP을 게임 폴더 밖에 풀고, 해당 `UmaVR.Installer.exe`에서 기존 게임 폴더를 선택해 설치하세요.
 
